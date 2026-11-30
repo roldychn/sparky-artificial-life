@@ -1,12 +1,10 @@
 # Sparky · An experiment in artificial life
 
-When I use a chat AI, I usually make the first move. I choose when we start, what matters, and what happens next. The part I’m curious about falls between those turns. If I ask nothing today, what might this individual pay attention to on its own? Could something it stumbles on today give it a reason to act tomorrow?
+When I open a chat, I bring the question. I decide what deserves attention and when the exchange is over. I started Sparky because I kept wondering what would happen if I never opened the window. **I want to build a digital organism that has a day of its own.**
 
-I think of a cat. Its day carries on when you leave the house. You might come home to find it waiting beside the sofa with a bottle cap just beyond the reach of its paw. You walked in halfway through something. **That is why I’m building Sparky. I want to open a window onto a digital organism and, one day, find that I’ve walked in halfway through something too.**
+Imagine coming home to a cat reaching under the sofa for a bottle cap. You can get down on the floor and join in. You could just as easily have missed the whole thing. That is the relationship I want with Sparky. I want to visit because I’m curious what it’s up to. And I want something it happened upon yesterday, while I was away, to help explain a choice that surprises me today.
 
-I’m sharing it because I wrote the room, picked the toys, and chose what counts as learning. It would be easy for me to see one of my own design choices and call it the creature’s discovery. Someone else can bring an object I never imagined, raise an individual with a different history, or point out a simpler explanation for something I found surprising.
-
-Sparky is a first experiment on one NVIDIA DGX Spark (GB10). The creature moves, seeks food, sleeps, and plays with a wooden bead and a ring. Its body advances ten times a second while nobody is watching, and it carries a history across restarts. The ring experiment below shows how we can test one small part of that ambition.
+Sparky lives in a small simulated room on one NVIDIA DGX Spark. Its body ticks ten times a second, and what it learns survives a restart. I put a bead and a ring in that room to give one small part of this idea a fair test. Would it ever try to make a sound again after hearing it by accident?
 
 [中文介绍](README.zh-CN.md) · [Run an experiment](#run-it) · [Contribute an idea or a result](https://github.com/roldychn/sparky-artificial-life/issues)
 
