@@ -1,8 +1,8 @@
 # Sparky · An experiment in artificial life
 
-When I open a chat, I bring the question. I decide what deserves attention and when the exchange is over. I started Sparky because I kept wondering what would happen if I never opened the window. **I want to build a digital organism that has a day of its own.**
+I started Sparky because I want to find out whether I can raise something genuinely alive in software. When I think about the intelligence of a cat or a dog, the part that interests me most is how it becomes *this particular animal*. Suppose I visit Sparky every evening. One day I open its window and find it waiting by the door. I could write a timer for that in five minutes. What would make me care is finding it there because of the evenings we’d spent together. Someone else could start with the same code, raise theirs differently, and come home to a creature with quite different habits.
 
-Imagine coming home to a cat reaching under the sofa for a bottle cap. You can get down on the floor and join in. You could just as easily have missed the whole thing. That is the relationship I want with Sparky. I want to visit because I’m curious what it’s up to. And I want something it happened upon yesterday, while I was away, to help explain a choice that surprises me today.
+That’s the question I kept running into with chat AI. I can ask it what it wants to do, but even then, the first move is mine. What might it come to care about if I gave it a body and a place to live, then left it alone for the afternoon? That’s why I chose an always-on DGX Spark. I want to be able to close the window, come back tomorrow, and discover that something Sparky experienced in my absence has changed what it chooses to do. I’d love for other people to raise their own and compare what each one learns.
 
 Sparky lives in a small simulated room on one NVIDIA DGX Spark. Its body ticks ten times a second, and what it learns survives a restart. I put a bead and a ring in that room to give one small part of this idea a fair test. Would it ever try to make a sound again after hearing it by accident?
 
