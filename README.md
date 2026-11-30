@@ -1,8 +1,12 @@
 # Sparky · An experiment in artificial life
 
-I want to build a living digital organism. My starting question is simple. If I close the browser and come back tomorrow, what has happened to this individual that will change what it does next?
+When I use a chat AI, I usually make the first move. I choose when we start, what matters, and what happens next. The part I’m curious about falls between those turns. If I ask nothing today, what might this individual pay attention to on its own? Could something it stumbles on today give it a reason to act tomorrow?
 
-Sparky is my first small attempt. On an NVIDIA DGX Spark (GB10), a creature moves around a room, seeks food, sleeps, and can play with a wooden bead and a ring. Its body advances ten times a second while nobody is watching. It carries a history across restarts. I want to learn how much of its future behavior can come from that history, and how much I am still writing for it. **Life is the research goal. The observations below establish a much narrower ability.**
+I think of a cat. Its day carries on when you leave the house. You might come home to find it waiting beside the sofa with a bottle cap just beyond the reach of its paw. You walked in halfway through something. **That is why I’m building Sparky. I want to open a window onto a digital organism and, one day, find that I’ve walked in halfway through something too.**
+
+I’m sharing it because I wrote the room, picked the toys, and chose what counts as learning. It would be easy for me to see one of my own design choices and call it the creature’s discovery. Someone else can bring an object I never imagined, raise an individual with a different history, or point out a simpler explanation for something I found surprising.
+
+Sparky is a first experiment on one NVIDIA DGX Spark (GB10). The creature moves, seeks food, sleeps, and plays with a wooden bead and a ring. Its body advances ten times a second while nobody is watching, and it carries a history across restarts. The ring experiment below shows how we can test one small part of that ambition.
 
 [中文介绍](README.zh-CN.md) · [Run an experiment](#run-it) · [Contribute an idea or a result](https://github.com/roldychn/sparky-artificial-life/issues)
 
