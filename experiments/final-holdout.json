@@ -1,0 +1,62 @@
+{
+  "seeds": [
+    4127,
+    5507,
+    6361,
+    7591,
+    9811
+  ],
+  "metrics": {
+    "M1_self_maintenance": {
+      "values": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "mean": 20
+    },
+    "M2_curiosity_vs_tv": {
+      "values": [
+        15.83,
+        14.52,
+        16.42,
+        13.13,
+        13.1
+      ],
+      "mean": 14.6
+    },
+    "M3_conditioning_owner": {
+      "values": [
+        16.0,
+        25,
+        17.0,
+        25,
+        25
+      ],
+      "mean": 21.6
+    },
+    "M4_consolidation_wipe": {
+      "values": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "mean": 10.0
+    },
+    "M5_non_mechanical": {
+      "values": [
+        13.13,
+        14.2,
+        12.96,
+        13.5,
+        6.96
+      ],
+      "mean": 12.15
+    }
+  },
+  "total": 78.35
+}

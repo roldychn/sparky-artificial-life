@@ -1,0 +1,211 @@
+{
+ "bench": "PetBench v1 (LOCKED)",
+ "seeds": 5,
+ "metrics": {
+  "M1_self_maintenance": {
+   "cap": 20,
+   "per_seed": [
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0
+   ],
+   "mean": 20.0,
+   "detail": {}
+  },
+  "M2_curiosity_vs_tv": {
+   "cap": 20,
+   "per_seed": [
+    13.95,
+    13.7,
+    14.8,
+    16.45,
+    12.18
+   ],
+   "mean": 14.22,
+   "detail": {
+    "seed0": {
+     "toy_ticks": 232,
+     "tv_glued_frac": 0.066
+    },
+    "seed1": {
+     "toy_ticks": 193,
+     "tv_glued_frac": 0.092
+    },
+    "seed2": {
+     "toy_ticks": 200,
+     "tv_glued_frac": 0.056
+    },
+    "seed3": {
+     "toy_ticks": 123,
+     "tv_glued_frac": 0.045
+    },
+    "seed4": {
+     "toy_ticks": 304,
+     "tv_glued_frac": 0.083
+    }
+   }
+  },
+  "M3_conditioning_owner": {
+   "cap": 25,
+   "per_seed": [
+    25.0,
+    25.0,
+    25.0,
+    20.86,
+    25.0
+   ],
+   "mean": 24.17,
+   "detail": {
+    "seed0": {
+     "approachA": 8.0,
+     "persistA": 4.0,
+     "avoidB": 8.0,
+     "door_antipation": true
+    },
+    "seed1": {
+     "approachA": 8.0,
+     "persistA": 4.0,
+     "avoidB": 8.0,
+     "door_antipation": true
+    },
+    "seed2": {
+     "approachA": 8.0,
+     "persistA": 4.0,
+     "avoidB": 8.0,
+     "door_antipation": true
+    },
+    "seed3": {
+     "approachA": 8.0,
+     "persistA": 4.0,
+     "avoidB": 3.9,
+     "door_antipation": true
+    },
+    "seed4": {
+     "approachA": 8.0,
+     "persistA": 4.0,
+     "avoidB": 8.0,
+     "door_antipation": true
+    }
+   }
+  },
+  "M4_consolidation_wipe": {
+   "cap": 20,
+   "per_seed": [
+    19.27,
+    16.62,
+    10.0,
+    17.6,
+    16.88
+   ],
+   "mean": 16.07,
+   "detail": {
+    "seed0": {
+     "toy_approach_rev": 29,
+     "toy_approach_naive": 400,
+     "corner_hits": 0
+    },
+    "seed1": {
+     "toy_approach_rev": 135,
+     "toy_approach_naive": 400,
+     "corner_hits": 0
+    },
+    "seed2": {
+     "toy_approach_rev": 400,
+     "toy_approach_naive": 400,
+     "corner_hits": 0
+    },
+    "seed3": {
+     "toy_approach_rev": 96,
+     "toy_approach_naive": 400,
+     "corner_hits": 0
+    },
+    "seed4": {
+     "toy_approach_rev": 125,
+     "toy_approach_naive": 400,
+     "corner_hits": 0
+    }
+   }
+  },
+  "M5_non_mechanical": {
+   "cap": 15,
+   "per_seed": [
+    13.25,
+    13.97,
+    13.52,
+    13.67,
+    13.4
+   ],
+   "mean": 13.56,
+   "detail": {
+    "seed0": {
+     "H": 2.13,
+     "states": [
+      "SNIFF",
+      "PLAY",
+      "SEEK_OWNER",
+      "IDLE",
+      "FORAGE",
+      "SLEEP"
+     ],
+     "t_base": 78,
+     "t_busy": 0
+    },
+    "seed1": {
+     "H": 2.32,
+     "states": [
+      "SNIFF",
+      "PLAY",
+      "IDLE",
+      "SLEEP",
+      "FORAGE",
+      "SEEK_OWNER"
+     ],
+     "t_base": 42,
+     "t_busy": 0
+    },
+    "seed2": {
+     "H": 2.2,
+     "states": [
+      "SNIFF",
+      "PLAY",
+      "IDLE",
+      "FORAGE",
+      "SEEK_OWNER",
+      "SLEEP"
+     ],
+     "t_base": 45,
+     "t_busy": 0
+    },
+    "seed3": {
+     "H": 2.24,
+     "states": [
+      "SNIFF",
+      "PLAY",
+      "IDLE",
+      "SLEEP",
+      "FORAGE",
+      "SEEK_OWNER"
+     ],
+     "t_base": 57,
+     "t_busy": 0
+    },
+    "seed4": {
+     "H": 2.17,
+     "states": [
+      "SNIFF",
+      "PLAY",
+      "FORAGE",
+      "SEEK_OWNER",
+      "IDLE",
+      "SLEEP"
+     ],
+     "t_base": 36,
+     "t_busy": 0
+    }
+   }
+  }
+ },
+ "total": 88.02
+}

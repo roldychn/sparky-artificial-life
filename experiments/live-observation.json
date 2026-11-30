@@ -1,0 +1,56 @@
+{
+  "duration_seconds": 259,
+  "samples": 256,
+  "owner_present_samples": 0,
+  "observed_stroke_changes": [
+    {
+      "seconds_since_first_sample": 0.0,
+      "stroke": 1,
+      "goal": null,
+      "effect": "chime",
+      "owner_present": false
+    },
+    {
+      "seconds_since_first_sample": 66.2,
+      "stroke": 2,
+      "goal": null,
+      "effect": null,
+      "owner_present": false
+    },
+    {
+      "seconds_since_first_sample": 67.2,
+      "stroke": 3,
+      "goal": null,
+      "effect": "chime",
+      "owner_present": false
+    },
+    {
+      "seconds_since_first_sample": 140.4,
+      "stroke": 4,
+      "goal": null,
+      "effect": null,
+      "owner_present": false
+    },
+    {
+      "seconds_since_first_sample": 141.4,
+      "stroke": 5,
+      "goal": "chime",
+      "effect": "chime",
+      "owner_present": false
+    },
+    {
+      "seconds_since_first_sample": 231.8,
+      "stroke": 7,
+      "goal": null,
+      "effect": null,
+      "owner_present": false
+    },
+    {
+      "seconds_since_first_sample": 232.8,
+      "stroke": 9,
+      "goal": "chime",
+      "effect": "chime",
+      "owner_present": false
+    }
+  ]
+}

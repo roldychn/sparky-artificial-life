@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparky · 宠物观察窗</title>
+<style>
+:root{--bg:#12141c;--card:#1c1f2b;--ink:#e8eaf2;--dim:#8b91a7;--acc:#7ad0ff;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;padding:12px}
+h1{font-size:17px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:12px;padding:2px 9px;border-radius:99px;background:#2a2f42;color:var(--acc)}
+.grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+canvas{background:#181c28;border-radius:14px;image-rendering:auto;max-width:100%}
+.panel{background:var(--card);border-radius:14px;padding:12px;min-width:270px;flex:1;max-width:420px}
+.row{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:9px}
+.bar{height:8px;background:#262b3d;border-radius:99px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+h2{font-size:13px;color:var(--dim);font-weight:500;margin:12px 0 6px;border-top:1px solid #262b3d;padding-top:10px}
+.thought{font-size:14px;padding:6px 9px;background:#232838;border-radius:9px;margin-top:6px;line-height:1.4}
+.thought .t{color:var(--dim);font-size:11px;margin-right:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{background:#2a3050;color:var(--ink);border:1px solid #3a4270;border-radius:11px;
+padding:9px 13px;font-size:14px;cursor:pointer}
+button:active{transform:scale(.94);background:#3a4270}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px;color:var(--dim);margin-top:8px}
+.stats b{color:var(--ink);font-weight:600}
+.foot{color:var(--dim);font-size:11px;margin-top:10px}
+#offline{display:none;color:#ff8080;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<h1>🐾 Sparky <span class="badge" id="state">…</span><span class="badge" id="mode"></span><span class="badge" id="clock"></span></h1>
+<div class="grid">
+  <canvas id="cv" width="640" height="520"></canvas>
+  <div class="panel">
+    <div id="drives"></div>
+    <div id="object-play" class="foot" hidden></div>
+    <h2>内心碎碎念</h2><div id="thoughts"></div>
+    <h2>主人互动</h2>
+    <div class="btns">
+      <button data-a="feed">🍖 喂食</button>
+      <button data-a="pet">🤚 抚摸</button>
+      <button data-a="talk">💬 轻声说话</button>
+      <button data-a="scold">🙅 呵斥</button>
+      <button data-a="throw_toy">🧸 扔新玩具</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="offline">⚠ 连不上 Sparky（守护进程可能没在跑）</div>
+    <div class="foot">观察页打开即视为主人在场 · 数据仅在局域网内</div>
+  </div>
+</div>
+<script>
+const DRIVES=[["energy","能量","#5ad07a"],["curiosity","好奇","#7ad0ff"],["loneliness","孤独","#c58aff"],
+["boredom","无聊","#9aa0b5"],["vigilance","警惕","#ff9a6a"],["sleepiness","困意","#6a8aff"]];
+const STATES={SLEEP:"😴 睡觉",IDLE:"😌 闲逛",FORAGE:"🍚 觅食",PLAY:"🎾 玩耍",SEEK_OWNER:"🚪 等主人",
+STARTLED:"⚡ 受惊",HIDE:"🫣 躲避",SNIFF:"👃 嗅探"};
+const dv=document.getElementById("drives");
+DRIVES.forEach(([k,zh,c])=>{dv.insertAdjacentHTML("beforeend",
+`<div class="row"><span>${zh}</span><span id="v-${k}"></span></div><div class="bar"><i id="b-${k}" style="background:${c}"></i></div>`)});
+document.querySelectorAll("button[data-a]").forEach(b=>b.onclick=async()=>{
+  b.disabled=true;try{await fetch("/api/interact",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({action:b.dataset.a})});}catch(e){}setTimeout(()=>b.disabled=false,350);});
+
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+let S=null,blink=0;
+function draw(){
+ requestAnimationFrame(draw);
+ if(!S)return;
+ const W=cv.width,H=cv.height,X=u=>u*W,Y=u=>u*H;
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#181c28";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=S.night?"#232840":"#242a3c";ctx.lineWidth=1;
+ for(let g=1;g<10;g++){ctx.beginPath();ctx.moveTo(X(g/10),0);ctx.lineTo(X(g/10),H);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,Y(g/10));ctx.lineTo(W,Y(g/10));ctx.stroke();}
+ for(const o of S.objects){ctx.font="26px serif";ctx.textAlign="center";
+  ctx.fillText(o.emoji,X(o.x),Y(o.y)+9);
+  ctx.font="10px sans-serif";ctx.fillStyle="#5b6178";ctx.fillText(o.label,X(o.x),Y(o.y)+24);}
+ // pet
+ const p=S.pet,px=X(p.x),py=Y(p.y),t=Date.now()/1000;
+ const shake=S.brain_state==="STARTLED"?Math.sin(t*40)*3:0;
+ const sleeping=S.brain_state==="SLEEP";
+ ctx.save();ctx.translate(px+shake,py);
+ if(!sleeping)ctx.translate(Math.sin(t*2.2)*1.5,0); // idle bob
+ const mood=S.valence; // -1..1
+ const body=mood>0.15?"#ffd9a0":mood<-0.15?"#c8b6a6":"#e8d5b8";
+ ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,17,12,0,0,7);ctx.fill();      // body
+ ctx.beginPath();ctx.ellipse(p.facing*13,-4,8,7,0,0,7);ctx.fill();                // head
+ ctx.beginPath();ctx.moveTo(p.facing*8,-9);ctx.lineTo(p.facing*12,-18);ctx.lineTo(p.facing*16,-8);ctx.closePath();ctx.fill(); // ears
+ ctx.beginPath();ctx.moveTo(p.facing*6,-10);ctx.lineTo(p.facing*10,-17);ctx.lineTo(p.facing*13,-9);ctx.closePath();ctx.fill();
+ const wag=(mood>0.1||S.brain_state==="PLAY")?Math.sin(t*10)*0.9:Math.sin(t*2)*0.25;
+ ctx.strokeStyle=body;ctx.lineWidth=4;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(-p.facing*15,-2);
+ ctx.quadraticCurveTo(-p.facing*24,-8+wag*8,-p.facing*26,-14+wag*10);ctx.stroke(); // tail
+ ctx.fillStyle="#22242e";
+ if(sleeping){ctx.fillRect(p.facing*10,-6,5,1.6);blink=1;}
+ else{blink=(t%4>3.8)?0.15:1;ctx.beginPath();ctx.ellipse(p.facing*15,-5,1.9,2.4*blink,0,0,7);ctx.fill();}
+ if(mood<-0.2&&!sleeping){ctx.strokeStyle="#22242e";ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.arc(p.facing*14,1,4,Math.PI*1.15,Math.PI*1.85);ctx.stroke();} // frown
+ ctx.restore();
+ if(sleeping){ctx.fillStyle="#8b91a7";ctx.font=`${14+Math.sin(t*2)*2}px serif`;
+  ctx.fillText("Z z",px+24,py-20-Math.sin(t*2)*4);}
+ if(S.brain_state==="FORAGE"&&p.anim==="sniff"){ctx.fillStyle="#8b91a7";ctx.font="12px serif";
+  ctx.fillText("💨",px+p.facing*24,py-6);}
+}
+draw();
+async function poll(){
+ try{const r=await fetch("/api/state",{cache:"no-store"});if(!r.ok)throw 0;
+  S=await r.json();window._off=S.ts-Date.now()/1000;document.getElementById("offline").style.display="none";
+  document.getElementById("state").textContent=STATES[S.brain_state]||S.brain_state;
+  document.getElementById("mode").textContent=S.senses.mode==="digital_ecosphere"?"🏠 数字生态":"📷 真实感官";
+  document.getElementById("clock").textContent=S.server_time+" · "+(S.night?"夜":"昼");
+  for(const [k]of DRIVES){const v=S.drives[k];
+   document.getElementById("b-"+k).style.width=(v*100).toFixed(0)+"%";
+   document.getElementById("v-"+k).textContent=(v*100).toFixed(0);}
+  const play=S.behavior?.play;
+  const readout=document.getElementById("object-play");
+  readout.hidden=!play;
+  if(play){
+   const effects={chime:"碰响铜环",shadow:"让木珠投影落入环内"};
+   const goal=effects[play.goal]||"自由试探";
+   const result=effects[play.event]||"没有新的声光变化";
+   readout.textContent=`最近一次拨动 · ${goal} · 观测到${result}`;
+  }
+  document.getElementById("thoughts").innerHTML=
+   (S.thoughts.length?S.thoughts:[{text:"（还没有念头…）"}]).map(o=>
+   `<div class="thought"><span class="t">${new Date(((o.ts||S.ts)+ (window._off||0))*1000).toLocaleTimeString()}</span>${o.text}</div>`).join("");
+  document.getElementById("stats").innerHTML=`
+   <span>心情 <b>${S.valence>0.15?"😊":S.valence<-0.15?"😟":"😐"} ${S.valence}</b></span>
+   <span>睡眠固化 <b>${S.stats.sleep_tuning_count}</b> 次</span>
+   <span>今日喂食 <b>${S.stats.feed_count_today}</b></span>
+   <span>今日被摸 <b>${S.stats.pet_count_today}</b></span>
+   <span>今日挨训 <b>${S.stats.scold_count_today}</b></span>
+   <span>受惊 <b>${S.stats.startle_count}</b></span>
+   <span>体温 <b>${S.proprio.body_temp_c}°C</b></span>
+   <span>心率 <b>${S.proprio.heart_rate}</b></span>
+   <span>独处 <b>${Math.floor(S.proprio.idle_s/60)}分</b></span>
+   <span>主人在场 <b>${S.owner_present?"是":"否"}</b></span>
+   <span>固件 <b>v${S.version}</b></span>
+   <span>运行 <b>${Math.floor(S.uptime_s/60)}分</b></span>`;
+ }catch(e){document.getElementById("offline").style.display="block";}}
+poll();setInterval(poll,600);
+</script>
+</body>
+</html>
