@@ -15,3 +15,13 @@
 如果你也有一台 Spark，可以在自己的机器上养一个 Sparky。记录一件你觉得它学会了的事，再想一个办法，让另一只经历不同的 Sparky 有机会做出不同的选择。没有硬件也能参与：我最想收到的一个反例，是有人只靠重放过去的几个动作，就在重摆后的托盘上取得相近的成绩。那会改变我对铜环实验的解释。[参与这个实验](https://github.com/roldychn/sparky-artificial-life/issues/1)
 
 也欢迎你带来一件我从没想过要放进房间的东西。要是有一天，连做玩具的人都得坐下来观察，才知道它会拿玩具做什么，我会很想看那段记录。[在 Linux 上运行，基础版只需 Python 和 NumPy](README.md#run-it)
+---
+
+## Blackwell 本地 Agent 技术栈
+
+本仓库是面向本地与前沿 Agent 的模块化技术栈组成部分（[主页总览](https://github.com/roldychn)）：
+
+- **记忆与抗压缩增强（CPU / DGX Spark）**：[elephas](https://github.com/roldychn/elephas) — 基于 MCP 的可校准 NVFP4 多模态 RAG、修订链、`context_pack` 与压缩漂移修复
+- **本地模型推理与能力评测**：[qwen-fp4-deployment-bench](https://github.com/roldychn/qwen-fp4-deployment-bench) — DGX Spark 与 RTX PRO 6000 上的 FP4 能力、长上下文、视觉与吞吐配对实测
+- **多节点可观测性**：[terminal-monitor](https://github.com/roldychn/terminal-monitor) — 本机/远端 GPU、vLLM 与 Agent 用量终端监控
+- **本地 Agent 实战**：[nightjar](https://github.com/roldychn/nightjar)（受限本地模型家庭网络看护） · [sparky-artificial-life](https://github.com/roldychn/sparky-artificial-life)（DGX Spark 持续运行具身实验）
